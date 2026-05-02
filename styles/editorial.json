@@ -1,0 +1,87 @@
+{
+	"version": 3,
+	"title": "Editorial",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#FFFEF9",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#1A1209",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#5C3317",
+					"name": "Primary",
+					"slug": "primary"
+				},
+				{
+					"color": "#B45309",
+					"name": "Accent 1",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#F7F3EC",
+					"name": "Accent 2",
+					"slug": "accent-2"
+				},
+				{
+					"color": "#78716C",
+					"name": "Accent 3",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#DDD5C8",
+					"name": "Accent 4",
+					"slug": "accent-4"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|system-serif",
+			"fontWeight": "400",
+			"lineHeight": "1.8"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|system-serif",
+					"fontWeight": "700"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|primary",
+					"text": "var:preset|color|base"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|primary"
+				}
+			}
+		},
+		"blocks": {
+			"core/post-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|system-serif"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|system-serif"
+				}
+			}
+		}
+	}
+}
