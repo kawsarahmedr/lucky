@@ -1,72 +1,87 @@
 <?php
-/**
- * The main core functional template for lucky theme.
- * 
- * @Package lucky
- * @since version 1.0.0
- * @Theme By https://urldev.com
- */
-/* lucky global variables */
-define('THEME_DIR', trailingslashit(get_template_directory()));
-define('THEME_URI', trailingslashit(get_template_directory_uri()));
-define('THEME_VERSION', '1.0.0');
-define('HOME_URL', trailingslashit(get_bloginfo('url')));
-define('SITE_NAME', get_bloginfo('name'));
-define('IS_MOBILE', wp_is_mobile());
-define('SITE_HEADER', get_theme_mod('lucky_header_layout', 'default'));
-
-/* lucky theme supports */
-require THEME_DIR . 'inc/theme-supports.php';
-/* lucky Theme functions */
-require_once THEME_DIR . 'inc/theme-functions.php';
-/* Enqueue all css & js files */
-require_once THEME_DIR . 'inc/enqueue.php';
-/* Customizer API */
-if ( is_customize_preview() ) {
-    require_once THEME_DIR . 'inc/customizer.php';
-}
-/* Customizer CSS */
-require_once THEME_DIR . 'assets/css/customizer-css.php';
-
-/* Handles JavaScript detection. Adds a `js` class to the root `<html>` element when JavaScript is detected. */
-function lucky_javascript_detection() {
-	echo "<script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>\n";
-} add_action( 'wp_head', 'lucky_javascript_detection', 0 );
-
-/* Add a pingback url auto-discovery header for singularly identifiable articles. */
-function lucky_pingback_header() {
-	if ( is_singular() && pings_open() ) {
-		printf( '<link rel="pingback" href="%s">' . "\n", get_bloginfo( 'pingback_url' ) );
+if ( ! function_exists( 'lucky_setup' ) ) :
+	function lucky_setup() {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'html5', array(
+			'comment-list', 'comment-form', 'search-form',
+			'gallery', 'caption', 'style', 'script',
+		) );
+		add_theme_support( 'editor-styles' );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'wp-block-styles' );
+		add_theme_support( 'align-wide' );
+		add_theme_support( 'custom-line-height' );
+		add_theme_support( 'custom-spacing' );
 	}
-} add_action( 'wp_head', 'lucky_pingback_header' );
+endif;
+add_action( 'after_setup_theme', 'lucky_setup' );
 
-/* Modifies tag cloud widget arguments to display all tags in the same font size
- * and use list format for better accessibility.
- * @param array $args Arguments for tag cloud widget.
- * @return array The filtered arguments for tag cloud widget.
- */
-function lucky_widget_tag_cloud_args( $args ) {
-	$args['largest']  = 1;
-	$args['smallest'] = 1;
-	$args['unit']     = 'em';
-	$args['format']   = 'list';
-	return $args;
-} add_filter( 'widget_tag_cloud_args', 'lucky_widget_tag_cloud_args' );
+if ( ! function_exists( 'lucky_enqueue_styles' ) ) :
+	function lucky_enqueue_styles() {
+		wp_enqueue_style(
+			'lucky-style',
+			get_stylesheet_uri(),
+			array(),
+			wp_get_theme()->get( 'Version' )
+		);
+	}
+endif;
+add_action( 'wp_enqueue_scripts', 'lucky_enqueue_styles' );
 
-/* Deregister css and js files
+if ( ! function_exists( 'lucky_pattern_categories' ) ) :
+	function lucky_pattern_categories() {
+		register_block_pattern_category(
+			'lucky_blog',
+			array(
+				'label'       => __( 'Blog', 'lucky' ),
+				'description' => __( 'Patterns for blog posts and archives.', 'lucky' ),
+			)
+		);
+		register_block_pattern_category(
+			'lucky_page',
+			array(
+				'label'       => __( 'Pages', 'lucky' ),
+				'description' => __( 'Full page layout patterns.', 'lucky' ),
+			)
+		);
+	}
+endif;
+add_action( 'init', 'lucky_pattern_categories' );
 
-function lucky_deregister_styles(){
-   wp_deregister_style('wp-block-library');
-   wp_deregister_style('dashicons'); 
-   wp_dequeue_style( 'wp-block-library' );
-}
-add_action('wp_print_styles', 'lucky_deregister_styles');
-
-function wpassist_remove_block_library_css(){
-    wp_dequeue_style( 'wp-block-library' );
-} 
-add_action( 'wp_enqueue_scripts', 'wpassist_remove_block_library_css', 100 );
-
-/*
- * The End ! Theme created by https://urldev.com
- */
+if ( ! function_exists( 'lucky_block_styles' ) ) :
+	function lucky_block_styles() {
+		register_block_style(
+			'core/separator',
+			array(
+				'name'         => 'thick',
+				'label'        => __( 'Thick', 'lucky' ),
+				'inline_style' => '.wp-block-separator.is-style-thick { border-bottom-width: 4px; }',
+			)
+		);
+		register_block_style(
+			'core/quote',
+			array(
+				'name'         => 'pull',
+				'label'        => __( 'Pull Quote', 'lucky' ),
+				'inline_style' => '
+					.wp-block-quote.is-style-pull {
+						font-size: var(--wp--preset--font-size--x-large);
+						font-weight: 300;
+						border-left: 4px solid var(--wp--preset--color--accent-1);
+						padding-left: 2rem;
+						font-style: normal;
+					}',
+			)
+		);
+		register_block_style(
+			'core/image',
+			array(
+				'name'         => 'rounded',
+				'label'        => __( 'Rounded', 'lucky' ),
+				'inline_style' => '.wp-block-image.is-style-rounded img { border-radius: 1rem; }',
+			)
+		);
+	}
+endif;
+add_action( 'init', 'lucky_block_styles' );
